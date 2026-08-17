@@ -1,0 +1,32 @@
+PASS  health  -> {"status":"ok","app":"SciLens Research Intelligence Platform","version":"1.0.0","environment":"development","vector_back
+PASS  login admin  -> {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzg1NzQzNzE5LCJleHAiOjE3ODYzNDg1MTl9.Re2669fiE4wa0mZy0IYLYzcR4
+PASS  dashboard overview  -> {"papers":10000,"authors":5000,"institutions":500,"journals":300,"topics":100,"c
+PASS  dashboard has paper count  -> papers=10000
+PASS  dashboard charts  -> {"research_growth":[{"year":2015,"count":456},{"year":2016,"count":486},{"year":
+PASS  semantic search  -> {"query":"transformer attention mechanisms","mode":"hybrid","items":[{"id":6996,"title":"Multi-Task Long Context in Edge
+PASS  search returns results  -> n=5
+PASS  results have scores  -> dict_keys(['id', 'title', 'abstract', 'doi', 'year', 'language', 'keywords', 'venue_type', 'conference', 'volume', 'pages', 'citation_count', 'reference_count', 'download_count', 'authors', 'journal', 'journal_id', 'topic', 'topic_id', 'summary', 'key_contributions', 'chunk_count', 'embedding_status', 'source', 'created_at', 'similarity', 'related_papers'])
+PASS  rag chat  -> {"session_id":8,"message_id":16,"answer":"Here is a grounded synthesis drawn from **8 papers** retrieved from your research corpus for the question: *What are the main approaches to representation lea
+PASS  chat has answer  -> len=3811
+PASS  chat has citations  -> cites=8
+PASS  citation graph  -> {"nodes":[{"id":1,"label":"Contrastive Secure Aggregation Learning","year":2019,"citations":12,"topic":"Federated Security","is_center":true},{"id":6403,"label":"Dashboard Revisited: Beyond State of t
+PASS  graph has nodes/edges  -> nodes=43 edges=49
+PASS  knowledge graph  -> {"nodes":[{"id":"p4791","label":"An Empirical Study of Span Extraction","type":"paper","year":2015,"citations":32},{"id":"a430","label":"Vikram Kim III","type":"author"},{"id":"i461","label":"Technica
+PASS  topics  -> {"items":[{"id":9,"name":"Dialogue Systems","area":"Natural Language Processing"
+PASS  topics list  -> n=100
+PASS  trends publications  -> {"papers_per_year":[{"year":2012,"count":0},{"year":2013,"count":0},{"year":2014,"count":0},{"year":2015,"count":456},{"
+PASS  trends emerging  -> {"items":[{"topic_id":71,"name":"ML Systems","color":"#e879f9","recent_papers":26,"prior_papers":17,"growth_rate":0.529,
+PASS  trends forecast  -> {"items":[{"topic_id":18,"name":"Video Understanding","color":"#f87171","slope":1.4,"history":[{"year":2015,"count":3},{
+PASS  gaps  -> {"items":[{"id":1,"topic_id":71,"topic_name":"ML Systems","title":"Transformer has never been evaluated on Pubmed in ML 
+PASS  gaps summary  -> n=80
+PASS  papers list  -> {"items":[{"id":4791,"title":"An Empirical Study of Span Extraction","abstract":"The growing importance of reading comprehension calls for approaches that handl
+PASS  vector explorer  -> {"backend":"numpy","model":"transformer","dim":384,"count":10000,"size_bytes":15360000,"size_mb":14.65,"indexed_papers":10000,"retrieval":{"total_searches":242,
+PASS  vector has count  -> count=10000
+PASS  lit review create  -> {"id":3,"title":"Literature Review: graph neural networks","sections":[{"heading":"Introduction","body":"This literature
+PASS  lit review has sections  -> sections=9
+PASS  integrations list  -> {"items":[{"provider":"openai","name":"OpenAI","category":"llm","description":"GPT-4o / GPT-4o mini for RAG chat, summaries and reviews.","requires_key":true,"s
+PASS  integrations have providers  -> n=18
+PASS  collections  -> {"items":[]}
+
+=== SUMMARY ===
+29/29 checks passed

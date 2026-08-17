@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================= Theme tokens ============================= */
+:root {
+  --c-base: 10 12 20;
+  --c-surface: 17 20 33;
+  --c-raised: 27 31 48;
+  --c-line: 148 163 184;
+  --c-ink: 226 232 240;
+  --c-muted: 148 163 184;
+  --c-faint: 100 116 139;
+  --c-accent: 99 102 241;
+  --c-accent2: 34 211 238;
+  --c-good: 74 222 128;
+  --c-warn: 250 204 21;
+  --c-bad: 248 113 113;
+  --c-info: 56 189 248;
+  --base-rgb: rgb(10 12 20);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: rgb(var(--c-ink));
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 560px at 85% -10%, rgb(99 102 241 / 0.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 110%, rgb(34 211 238 / 0.09), transparent 60%),
+    radial-gradient(700px 400px at 50% 50%, rgb(168 85 247 / 0.05), transparent 60%),
+    var(--base-rgb);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgb(var(--c-accent) / 0.35); }
+
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / 0.25) transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: rgb(148 163 184 / 0.22); border-radius: 8px; }
+*::-webkit-scrollbar-thumb:hover { background: rgb(148 163 184 / 0.4); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================== Utilities =============================== */
+.glass {
+  background: rgb(17 20 33 / 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgb(148 163 184 / 0.10);
+}
+
+.card {
+  background: rgb(17 20 33 / 0.72);
+  border: 1px solid rgb(148 163 184 / 0.10);
+  border-radius: 1rem;
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 10px 34px -14px rgb(0 0 0 / 0.65);
+}
+
+.card-hover { transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+.card-hover:hover {
+  border-color: rgb(99 102 241 / 0.35);
+  box-shadow: 0 0 0 1px rgb(99 102 241 / 0.12), 0 18px 44px -16px rgb(0 0 0 / 0.7);
+  transform: translateY(-2px);
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, rgb(var(--c-accent)), rgb(var(--c-accent2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(120deg, rgb(var(--c-accent)), rgb(var(--c-accent2)));
+}
+
+.ring-focus { outline: none; }
+.ring-focus:focus-visible {
+  outline: 2px solid rgb(var(--c-accent) / 0.7);
+  outline-offset: 2px;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgb(148 163 184 / 0.09);
+  border-radius: 0.5rem;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(148 163 184 / 0.12), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+/* Fade-up animation */
+.fade-up { animation: fade-up 0.5s ease both; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typing dots */
+.typing-dot { animation: typing 1.2s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Recharts dark tweaks */
+.recharts-cartesian-axis-tick text { fill: rgb(var(--c-faint)); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: rgb(148 163 184 / 0.10); }
+.recharts-tooltip-cursor { fill: rgb(148 163 184 / 0.06); }
+
+/* React Flow dark overrides */
+.react-flow__attribution { display: none; }
+.react-flow__controls button { background: rgb(27 31 48); border-bottom: 1px solid rgb(148 163 184 / 0.15); color: rgb(226 232 240); }
+.react-flow__controls button:hover { background: rgb(40 46 70); }
+.react-flow__minimap { background: rgb(17 20 33 / 0.9) !important; }

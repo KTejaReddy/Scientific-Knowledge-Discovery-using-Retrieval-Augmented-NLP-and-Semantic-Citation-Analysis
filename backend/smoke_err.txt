@@ -1,0 +1,31 @@
+2026-08-03 13:25:19,437 | INFO    | httpx | HTTP Request: GET http://testserver/api/health "HTTP/1.1 200 OK"
+2026-08-03 13:25:19,544 | INFO    | httpx | HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 200 OK"
+2026-08-03 13:25:19,696 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/dashboard/overview "HTTP/1.1 200 OK"
+T:\CSE Scientific Knowledge Discovery using Retrieval-Augmented NLP and Semantic Citation Analysis\backend\app\services\analytics.py:81: SAWarning: SELECT statement has a cartesian product between FROM element(s) "papers" and FROM element "paper_authors".  Apply join condition(s) between each element to resolve.
+  .all()
+2026-08-03 13:30:45,922 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/dashboard/charts "HTTP/1.1 200 OK"
+2026-08-03 13:30:50,926 | INFO    | datasets | JAX version 0.11.0 available.
+2026-08-03 13:30:51,529 | INFO    | sentence_transformers.SentenceTransformer | Use pytorch device_name: cpu
+2026-08-03 13:30:51,529 | INFO    | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+C:\Users\tejar\AppData\Local\Programs\Python\Python312\Lib\site-packages\huggingface_hub\file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+2026-08-03 13:30:56,433 | INFO    | httpx | HTTP Request: POST http://testserver/api/v1/search/semantic "HTTP/1.1 200 OK"
+2026-08-03 13:30:56,614 | INFO    | httpx | HTTP Request: POST http://testserver/api/v1/chat/send "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,112 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/graph/citation/ego?paper_id=1&depth=2 "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,184 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/graph/knowledge?limit=20 "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,300 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/topics "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,432 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/trends/publications "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,491 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/trends/emerging "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,553 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/trends/forecast "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,566 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/gaps "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,584 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/papers?page=1&page_size=3 "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,598 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/vector/explorer "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,873 | INFO    | httpx | HTTP Request: POST http://testserver/api/v1/reviews "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,885 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/integrations "HTTP/1.1 200 OK"
+2026-08-03 13:30:57,894 | INFO    | httpx | HTTP Request: GET http://testserver/api/v1/workspace/collections "HTTP/1.1 200 OK"
+Exception ignored in: <function ResourceTracker.__del__ at 0x00000259AFA15C60>
+Traceback (most recent call last):
+  File "C:\Users\tejar\AppData\Local\Programs\Python\Python312\Lib\site-packages\multiprocess\resource_tracker.py", line 80, in __del__
+  File "C:\Users\tejar\AppData\Local\Programs\Python\Python312\Lib\site-packages\multiprocess\resource_tracker.py", line 89, in _stop
+  File "C:\Users\tejar\AppData\Local\Programs\Python\Python312\Lib\site-packages\multiprocess\resource_tracker.py", line 102, in _stop_locked
+AttributeError: '_thread.RLock' object has no attribute '_recursion_count'

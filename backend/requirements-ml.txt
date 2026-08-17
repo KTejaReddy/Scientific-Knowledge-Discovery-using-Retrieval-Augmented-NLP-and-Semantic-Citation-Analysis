@@ -1,0 +1,16 @@
+# Optional heavy dependencies — install only if you want the full ML stack.
+# The platform degrades gracefully to lightweight local fallbacks without these.
+torch
+transformers
+sentence-transformers
+faiss-cpu
+chromadb
+bertopic
+spacy
+nltk
+pymupdf
+pdfplumber
+pypdf
+python-docx
+reportlab
+redis

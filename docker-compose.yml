@@ -1,0 +1,67 @@
+# ============================================================
+# SciLens Research Intelligence Platform — full stack
+#   docker compose up --build
+#   Web UI : http://localhost:8080
+#   API    : http://localhost:8000/api/health
+# ============================================================
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: scilens-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://scilens:scilens@postgres:5432/scilens
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      CORS_ORIGINS: http://localhost:8080
+      ENV: production
+      DEFAULT_ADMIN_EMAIL: admin@scilens.ai
+      DEFAULT_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    volumes:
+      - scilens_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: scilens-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: scilens-postgres
+    environment:
+      POSTGRES_USER: scilens
+      POSTGRES_PASSWORD: scilens
+      POSTGRES_DB: scilens
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scilens"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: scilens-redis
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  scilens_data:
