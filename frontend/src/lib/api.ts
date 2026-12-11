@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import axios from 'axios'
 
 export const TOKEN_KEY = 'scilens_token'
